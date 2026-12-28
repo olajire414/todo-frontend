@@ -73,10 +73,26 @@ function Tasks() {
                             <p className="text-slate-500 mt-2">
                                 {todo.description}
                             </p>
+                            {todo.dueDate && (
+                                <p className="text-sm text-slate-400 mt-2">
+                                    Due date: {todo.dueDate}
+                                </p>
+                            )}
 
-                            <span className="inline-block mt-3 text-sm font-medium">
-                {todo.status || 'No status'}
-              </span>
+
+                            <span
+                                className={`inline-block mt-3 px-3 py-1 rounded-full text-sm font-semibold ${
+                                    todo.status === 'PENDING'
+                                        ? 'bg-yellow-100 text-yellow-700'
+                                        : todo.status === 'IN_PROGRESS'
+                                            ? 'bg-blue-100 text-blue-700'
+                                            : todo.status === 'COMPLETED'
+                                                ? 'bg-green-100 text-green-700'
+                                                : 'bg-slate-100 text-slate-700'
+                                }`}
+                            >
+  {todo.status?.replace('_', ' ') || 'No status'}
+</span>
                         </div>
                         <div className="flex gap-2">
                             <button

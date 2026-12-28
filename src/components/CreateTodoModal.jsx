@@ -1,8 +1,8 @@
 
-import { useState } from 'react'
+import { useState,useRef } from 'react'
 import { createTodo } from '../services/todoApi'
 
-function CreateTodoModal({ onClose }) {
+function CreateTodoModal({ onClose, onCreated }) {
     const [formData, setFormData] = useState({
         title: '',
         description: '',
@@ -11,6 +11,7 @@ function CreateTodoModal({ onClose }) {
 
     const [loading, setLoading] = useState(false)
     const [error, setError] = useState('')
+    const submittingRef = useRef(false)
 
     function handleChange(event) {
         const { name, value } = event.target
@@ -24,19 +25,27 @@ function CreateTodoModal({ onClose }) {
     async function handleSubmit(event) {
         event.preventDefault()
 
+        // Prevent duplicate submissions
+        if (submittingRef.current) return
+
+        submittingRef.current = true
+
         setLoading(true)
         setError('')
 
         try {
-            await createTodo({
+            const newTodo = await createTodo({
                 ...formData,
                 status: 'PENDING',
             })
 
+            onCreated(newTodo)
             onClose()
+
         } catch (err) {
             setError(err.message)
         } finally {
+            submittingRef.current = false
             setLoading(false)
         }
     }

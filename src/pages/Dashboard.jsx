@@ -83,6 +83,12 @@ function Dashboard() {
             {showModal && (
                 <CreateTodoModal
                     onClose={() => setShowModal(false)}
+                    onCreated={(newTodo) => {
+                        setTodos((currentTodos) => [
+                            ...currentTodos,
+                            newTodo,
+                        ])
+                    }}
                 />
             )}
 
