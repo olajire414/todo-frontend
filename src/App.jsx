@@ -6,6 +6,7 @@ import Tasks from './pages/Tasks'
 import DashboardLayout from './components/DashboardLayout.jsx'
 import Completed from './pages/Completed.jsx'
 import Settings from './pages/Settings'
+import Users from './pages/Users'
 
 function App() {
 
@@ -20,6 +21,7 @@ function App() {
               <Route path="/tasks" element={<Tasks />} />
               <Route path="/completed" element ={<Completed />} />
               <Route path="/settings" element={<Settings />} />
+              <Route path="/users" element={<Users />} />
           </Route>
 
 
